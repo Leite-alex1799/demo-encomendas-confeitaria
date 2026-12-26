@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Encomendas da confeitaria</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1d1310);--ink:light-dark(#2b1a14,#f6ece8);--cocoa:#3b2219;--panel:light-dark(#fff,#2a1c17);--soft:light-dark(#fdeef1,#3a2420);--line:light-dark(#ecd9d4,#4a332c);--mut:light-dark(#7a625a,#c4aea6);--acc:#e0435c;--acc2:light-dark(#b8283f,#ff7b8f);--ok:light-dark(#2f7a46,#6fd08f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Baloo 2",Nunito,sans-serif;line-height:1.05;margin:0}
+header{background:var(--cocoa);color:#fff}
+.top{max-width:1240px;margin:auto;padding:14px 16px 0;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.brand{display:flex;gap:12px;align-items:center}
+.brand svg{flex:none}
+h1{font-size:clamp(26px,4vw,38px)}
+.sub{color:#f3cdd4;font-size:14px}
+.roles{display:flex;gap:6px;background:#ffffff1a;padding:4px;border-radius:12px}
+.roles button{background:none;color:#fff;border:0;padding:10px 14px;border-radius:9px;font:700 15px Nunito;min-height:44px;cursor:pointer}
+.roles button[aria-pressed=true]{background:#fff;color:var(--cocoa)}
+nav{max-width:1240px;margin:auto;padding:10px 16px 0;display:flex;gap:4px;overflow-x:auto}
+nav button{flex:none;background:none;border:0;color:#f3cdd4;font:700 15px Nunito;padding:12px 14px;border-radius:10px 10px 0 0;min-height:44px;cursor:pointer;position:relative}
+nav button[aria-current=page]{background:var(--bg);color:var(--ink)}
+.badge{display:inline-block;background:var(--acc);color:#fff;border-radius:99px;font-size:12px;padding:0 7px;margin-left:6px}
+main{max-width:1240px;margin:auto;padding:20px 16px 60px}
+.demo{font-size:13px;color:var(--mut);margin:0 0 14px}
+.grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:20px;align-items:start}
+@media(max-width:900px){.grid{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px}
+.card+.card{margin-top:16px}
+h2{font-size:28px;margin-bottom:12px}h3{font-size:20px;margin-bottom:8px}
+label{display:block;font-weight:700;font-size:14px;margin:10px 0 4px}
+input,select,textarea{width:100%;font:16px Nunito;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);min-height:44px}
+textarea{min-height:64px}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:0 12px}
+button.b{font:700 15px Nunito;border:0;border-radius:10px;padding:10px 16px;min-height:44px;cursor:pointer;background:var(--acc);color:#fff}
+button.b2{background:var(--soft);color:var(--ink);border:1px solid var(--line)}
+button.b:disabled{opacity:.5;cursor:not-allowed}
+.types{display:flex;flex-wrap:wrap;gap:8px}
+.types button{flex:1 1 140px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{display:flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:99px;padding:6px 12px;font-weight:600;font-size:14px;cursor:pointer;min-height:40px}
+.chip input{width:auto;min-height:0}
+.chip:has(input:checked){background:var(--soft);border-color:var(--acc)}
+.item{border:1px solid var(--line);border-radius:12px;padding:12px;margin-top:10px;display:flex;justify-content:space-between;gap:10px}
+.item p{margin:2px 0;font-size:14px;color:var(--mut)}
+.price{font-weight:700;white-space:nowrap}
+.total{display:flex;justify-content:space-between;font:700 22px "Baloo 2";margin-top:12px;border-top:2px dashed var(--line);padding-top:12px}
+.note{background:var(--soft);border-radius:10px;padding:10px 12px;font-size:14px;margin-top:10px}
+.tag{font-size:12px;font-weight:700;border-radius:99px;padding:2px 8px;background:var(--soft);color:var(--acc2);white-space:nowrap}
+.tag.ok{color:var(--ok)}
+.x{background:none;border:0;color:var(--acc2);font-weight:700;cursor:pointer;min-height:44px;padding:0 8px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;color:var(--mut)}
+.board{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px}
+.day{background:var(--soft);border-radius:16px;padding:14px}
+.day h3{display:flex;justify-content:space-between}
+.oc{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px;margin-top:10px}
+.oc.novo{border:2px solid var(--acc)}
+.oc ul{margin:6px 0;padding-left:18px;font-size:14px}
+.acts{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.acts button{flex:1}
+.toast{position:fixed;right:16px;bottom:16px;background:var(--cocoa);color:#fff;padding:14px 18px;border-radius:12px;font-weight:700;box-shadow:0 8px 24px #0004;z-index:9;max-width:calc(100vw - 32px)}
+.state{font-size:13px;color:var(--mut)}
+.cl{cursor:pointer}.cl:hover{background:var(--soft)}
+.scroll{overflow-x:auto}
+.hide{display:none}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header>
+ <div class="top">
+  <div class="brand">
+   <svg width="54" height="54" viewBox="0 0 64 64" aria-hidden="true"><rect x="10" y="30" width="44" height="24" rx="4" fill="#f7d5dc"/><rect x="10" y="30" width="44" height="7" fill="#e0435c"/><path d="M10 37q5 5 11 0t11 0 11 0 11 0" fill="#e0435c"/><rect x="16" y="18" width="32" height="13" rx="3" fill="#8a4b38"/><rect x="30" y="6" width="4" height="12" fill="#ffd35a"/><circle cx="32" cy="5" r="3" fill="#ff9a3c"/></svg>
+   <div><h1>Encomendas da confeitaria</h1><div class="sub">Bolos e salgados · balcão e cozinha</div></div>
+  </div>
+  <div class="roles" role="group" aria-label="Entrar como">
+   <button id="r-atend" data-role="atend">Atendente</button>
+   <button id="r-prod" data-role="prod">Produção</button>
+  </div>
+ </div>
+ <nav id="nav" aria-label="Seções"></nav>
+</header>
+<main>
+ <p class="demo" id="demo">Demonstração com dados e preços fictícios. Os dois perfis de acesso são simulados pelo botão acima. O que você cadastrar fica salvo só neste navegador. <button class="x" id="reset">Restaurar exemplos</button></p>
+ <section id="v-nova"></section>
+ <section id="v-lista" class="hide"></section>
+ <section id="v-prod" class="hide"></section>
+ <section id="v-clientes" class="hide"></section>
+ <section id="v-cad" class="hide"></section>
+</main>
+<div id="toast" class="toast hide" role="status"></div>
+<script>
+{
+const CAT0={
+ salgado:{nome:"Salgado (cento)",preco:75,sabores:["Coxinha","Risole","Bolinha de queijo","Kibe","Enroladinho de salsicha","Pastel de carne"]},
+ forno:{nome:"Salgadinho de forno (cento)",preco:95,sabores:["Esfiha de carne","Esfiha de frango","Empadinha","Mini pizza","Enroladinho de forno"]},
+ bolo:{tamanhos:[[15,90],[20,115],[25,140],[30,165],[35,190],[40,215],[45,240],[55,290]],
+  massas:["Chocolate","Comum (branca)"],
+  recheios:[["Crocante",10],["Chocolate",0],["Doce de leite",0],["Morango",15],["Abacaxi",5],["Maracujá",8],["Limão",5],["Prestígio",10]],
+  coberturas:[["Glacê",0],["Chocolate",10],["Doce de leite",10],["Pasta americana",40]],
+  plaquinha:10},
+ tortas:[{id:"tconf",nome:"Torta confeitada",fatia:12,tamanhos:[["P · 10 fatias",110],["M · 15 fatias",150],["G · 20 fatias",190]]},
+         {id:"tfrango",nome:"Torta de frango",fatia:10,tamanhos:[["P · 10 fatias",80],["M · 15 fatias",110],["G · 20 fatias",140]]}],
+ sinalMinimo:150
+};
+const ST={nova:"Nova",prod:"Em produção",pronta:"Pronta",entregue:"Entregue",cancelada:"Cancelada"};
+const $=i=>document.getElementById(i);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const brl=n=>"R$ "+(+n||0).toFixed(2).replace(".",",");
+const hoje=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
+const dataBR=s=>{if(!s)return"";const[y,m,d]=s.split("-");const w=new Date(+y,+m-1,+d).toLocaleDateString("pt-BR",{weekday:"short"});return w.replace(".","")+" "+d+"/"+m};
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const soDig=s=>String(s||"").replace(/\D/g,"");
+
+let db=null,local=true,CAT=CAT0,catVer=null;
+let clientes=[],encomendas=[],carregou=false,vistos=new Set(),primeira=true;
+let S={role:"atend",view:"nova",draft:novoDraft(),tipo:"bolo",cliId:null,busca:""};
+function novoDraft(){return{nome:"",tel:"",itens:[],forma:"PIX",data:"",hora:"",obs:"",sinalOpc:false}}
+
+/* ---------- navegação ---------- */
+const VIEWS={atend:[["nova","Nova encomenda"],["lista","Encomendas"],["clientes","Clientes"],["cad","Cadastros e preços"]],prod:[["prod","Produção"]]};
+function drawNav(){
+ for(const b of document.querySelectorAll(".roles button"))b.setAttribute("aria-pressed",b.dataset.role===S.role);
+ const novas=encomendas.filter(e=>e.status==="nova"&&!e.visto).length;
+ $("nav").innerHTML=VIEWS[S.role].map(([v,t])=>`<button data-v="${v}" ${S.view===v?'aria-current="page"':""}>${t}${v==="prod"&&novas?`<span class="badge">${novas} nova${novas>1?"s":""}</span>`:""}</button>`).join("");
+ for(const s of document.querySelectorAll("main section"))s.classList.toggle("hide",s.id!=="v-"+S.view);
+}
+function go(v){S.view=v;drawNav();render();}
+document.querySelector(".roles").addEventListener("click",e=>{const r=e.target.closest("button")?.dataset.role;if(!r)return;S.role=r;S.view=VIEWS[r][0][0];drawNav();render();});
+$("nav").addEventListener("click",e=>{const v=e.target.closest("button")?.dataset.v;if(v)go(v);});
+function toast(t){const el=$("toast");el.textContent=t;el.classList.remove("hide");clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.add("hide"),4000);}
+function render(){({nova:rNova,lista:rLista,prod:rProd,clientes:rClientes,cad:rCad})[S.view]();}
+
+/* ---------- preço ---------- */
+function precoItem(it){
+ if(it.tipo==="salgado"||it.tipo==="forno")return CAT[it.tipo].preco*it.centos;
+ if(it.tipo==="bolo"){const b=CAT.bolo;const t=(b.tamanhos.find(x=>x[0]==it.tamanho)||[0,0])[1];
+  const r=it.recheios.reduce((s,n)=>s+((b.recheios.find(x=>x[0]===n)||[0,0])[1]),0);
+  const c=(b.coberturas.find(x=>x[0]===it.cobertura)||[0,0])[1];
+  return t+r+c+(it.plaquinha?b.plaquinha:0);}
+ const t=CAT.tortas.find(x=>x.id===it.tipo);if(!t)return 0;
+ return it.forma==="fatia"?t.fatia*it.qtd:((t.tamanhos.find(x=>x[0]===it.tamanho)||[0,0])[1]);
+}
+function descItem(it){
+ if(it.tipo==="salgado"||it.tipo==="forno"){const n=it.centos*100,k=it.sabores.length;
+  return[`${CAT[it.tipo].nome.replace(" (cento)","")} · ${it.centos} cento${it.centos>1?"s":""} (${n} un.)`,
+   it.sabores.map(s=>`${s}: ${Math.floor(n/k)+(it.sabores.indexOf(s)<n%k?1:0)}`).join(" · ")];}
+ if(it.tipo==="bolo")return[`Bolo confeitado · ${it.tamanho} pessoas`,
+  `Massa ${it.massa.toLowerCase()} · recheios ${it.recheios.join(" + ")} · cobertura ${it.cobertura.toLowerCase()}`+(it.plaquinha?" · plaquinha impressa":"")+(it.decor?` · decoração: ${it.decor}`:"")];
+ const t=CAT.tortas.find(x=>x.id===it.tipo);
+ return[`${t?t.nome:"Torta"} · ${it.forma==="fatia"?it.qtd+" fatia"+(it.qtd>1?"s":""):"inteira "+it.tamanho}`,""];
+}
+const cliPorTel=tel=>clientes.find(c=>soDig(c.tel)===soDig(tel)&&soDig(tel).length>=8);
+
+/* ---------- nova encomenda ---------- */
+function rNova(){
+ const d=S.draft,cli=cliPorTel(d.tel),total=d.itens.reduce((s,i)=>s+precoItem(i),0);
+ const casa=!!cli,exige=!casa&&total>=CAT.sinalMinimo,sinal=(exige||(casa&&d.sinalOpc))?total/2:0;
+ const tipos=[["bolo","Bolo confeitado"],["salgado","Salgado (cento)"],["forno","Salgadinho de forno"],...CAT.tortas.map(t=>[t.id,t.nome])];
+ $("v-nova").innerHTML=`<div class="grid"><div>
+ <div class="card"><h2>Nova encomenda</h2>
+  <div class="row"><div><label for="f-tel">Telefone</label><input id="f-tel" inputmode="tel" placeholder="(85) 9 0000-0000" value="${esc(d.tel)}"></div>
+  <div><label for="f-nome">Nome do cliente</label><input id="f-nome" value="${esc(d.nome)}"></div></div>
+  <div id="cli-info">${cliInfo(cli)}</div>
+ </div>
+ <div class="card"><h3>Adicionar item</h3>
+  <div class="types" role="group" aria-label="Tipo de produto">${tipos.map(([k,t])=>`<button class="b ${S.tipo===k?"":"b2"}" data-tipo="${k}">${esc(t)}</button>`).join("")}</div>
+  <div id="form-item">${formItem()}</div>
+ </div></div>
+ <div><div class="card"><h3>Resumo</h3>
+  ${d.itens.length?d.itens.map((it,i)=>{const[a,b]=descItem(it);return`<div class="item"><div><b>${esc(a)}</b><p>${esc(b)}</p></div><div><div class="price">${brl(precoItem(it))}</div><button class="x" data-rm="${i}" aria-label="Remover item">Remover</button></div></div>`}).join(""):`<p class="state">Nenhum item ainda.</p>`}
+  <div class="total"><span>Total</span><span>${brl(total)}</span></div>
+  <div class="row"><div><label for="f-data">Retirada (dia)</label><input id="f-data" type="date" min="${hoje()}" value="${esc(d.data)}"></div>
+  <div><label for="f-hora">Hora</label><input id="f-hora" type="time" value="${esc(d.hora)}"></div></div>
+  <label for="f-forma">Forma de pagamento</label>
+  <select id="f-forma">${["PIX","Débito","Cartão de crédito","Dinheiro"].map(f=>`<option ${d.forma===f?"selected":""}>${f}</option>`).join("")}</select>
+  ${casa&&total>0?`<label class="chip" style="margin-top:10px"><input type="checkbox" id="f-sinal" ${d.sinalOpc?"checked":""}> Cobrar sinal de 50% (opcional, cliente da casa)</label>`:""}
+  <div class="note">${total===0?"Adicione itens para calcular.":exige?`<b>Sinal obrigatório: ${brl(sinal)}</b> (cliente novo, encomenda a partir de ${brl(CAT.sinalMinimo)}). Restante na retirada: ${brl(total-sinal)}.`:sinal?`Sinal: <b>${brl(sinal)}</b>. Restante na retirada: ${brl(total-sinal)}.`:`Sem sinal. Pagamento de ${brl(total)} na retirada.`}</div>
+  <label for="f-obs">Observações</label><textarea id="f-obs">${esc(d.obs)}</textarea>
+  <button class="b" id="salvar" style="width:100%;margin-top:12px">Salvar encomenda</button>
+  <p class="state" id="msg"></p>
+ </div>
+ <p class="demo">Regra do sinal provisória: o valor mínimo ainda será definido pela dona (ajuste em Cadastros e preços).</p>
+ </div></div>`;
+}
+function cliInfo(cli){
+ if(!cli)return soDig(S.draft.tel).length>=8?`<div class="note"><span class="tag">Cliente novo</span> Será cadastrado ao salvar.</div>`:"";
+ const h=encomendas.filter(e=>e.clienteId===cli.id);
+ return`<div class="note"><span class="tag ok">Cliente da casa</span> ${esc(cli.nome)} · ${h.length} encomenda${h.length!==1?"s":""} · total ${brl(h.reduce((s,e)=>s+e.total,0))}${h[0]?` · última: ${esc(descItem(h[0].itens[0]||{})[0]||"")}`:""}</div>`;
+}
+function formItem(){
+ const t=S.tipo,b=CAT.bolo;
+ if(t==="salgado"||t==="forno"){const c=CAT[t];return`
+  <label for="i-centos">Quantidade de centos</label><input id="i-centos" type="number" min="1" value="1">
+  <label>Sabores (o cento é dividido entre os escolhidos)</label>
+  <div class="chips">${c.sabores.map((s,i)=>`<label class="chip"><input type="checkbox" class="i-sab" value="${esc(s)}" ${i<3?"checked":""}> ${esc(s)}</label>`).join("")}</div>
+  <p class="state">${brl(c.preco)} o cento, preço único.</p>
+  <button class="b" id="add" style="margin-top:8px">Adicionar ao pedido</button>`;}
+ if(t==="bolo")return`
+  <div class="row"><div><label for="i-tam">Tamanho</label><select id="i-tam">${b.tamanhos.map(([n,p])=>`<option value="${n}">${n} pessoas · ${brl(p)}</option>`).join("")}</select></div>
+  <div><label for="i-massa">Massa</label><select id="i-massa">${b.massas.map(m=>`<option>${esc(m)}</option>`).join("")}</select></div></div>
+  <div class="row"><div><label for="i-r1">Recheio 1</label><select id="i-r1">${b.recheios.map(([n,p])=>`<option value="${esc(n)}">${esc(n)}${p?" +"+brl(p):""}</option>`).join("")}</select></div>
+  <div><label for="i-r2">Recheio 2</label><select id="i-r2">${b.recheios.map(([n,p],i)=>`<option value="${esc(n)}" ${i===2?"selected":""}>${esc(n)}${p?" +"+brl(p):""}</option>`).join("")}</select></div></div>
+  <label for="i-cob">Cobertura</label><select id="i-cob">${b.coberturas.map(([n,p])=>`<option value="${esc(n)}">${esc(n)}${p?" +"+brl(p):""}</option>`).join("")}</select>
+  <label for="i-decor">Decoração (a gosto do cliente)</label><input id="i-decor" placeholder="Ex.: tema futebol, nome Ana, 7 anos">
+  <label class="chip" style="margin-top:10px"><input type="checkbox" id="i-plaq"> Plaquinha impressa +${brl(b.plaquinha)}</label>
+  <button class="b" id="add" style="margin-top:10px">Adicionar ao pedido</button>`;
+ const tt=CAT.tortas.find(x=>x.id===t);if(!tt)return"";
+ return`<div class="row"><div><label for="i-forma">Como vende</label><select id="i-forma"><option value="inteira">Inteira, por tamanho</option><option value="fatia">Por fatia · ${brl(tt.fatia)}</option></select></div>
+  <div id="i-tamwrap"><label for="i-ttam">Tamanho</label><select id="i-ttam">${tt.tamanhos.map(([n,p])=>`<option value="${esc(n)}">${esc(n)} · ${brl(p)}</option>`).join("")}</select></div>
+  <div id="i-qtdwrap" class="hide"><label for="i-qtd">Fatias</label><input id="i-qtd" type="number" min="1" value="10"></div></div>
+  <button class="b" id="add" style="margin-top:10px">Adicionar ao pedido</button>`;
+}
+$("v-nova").addEventListener("click",e=>{
+ const tb=e.target.closest("[data-tipo]");if(tb){S.tipo=tb.dataset.tipo;rNova();return;}
+ const rm=e.target.closest("[data-rm]");if(rm){S.draft.itens.splice(+rm.dataset.rm,1);rNova();snap();return;}
+ if(e.target.id==="add"){addItem();return;}
+ if(e.target.id==="salvar")salvar();
+});
+$("v-nova").addEventListener("change",e=>{
+ const d=S.draft,id=e.target.id;
+ if(id==="i-forma"){const f=e.target.value==="fatia";$("i-tamwrap").classList.toggle("hide",f);$("i-qtdwrap").classList.toggle("hide",!f);return;}
+ if(id==="f-forma")d.forma=e.target.value;
+ if(id==="f-data")d.data=e.target.value;
+ if(id==="f-hora")d.hora=e.target.value;
+ if(id==="f-sinal"){d.sinalOpc=e.target.checked;rNova();}
+ snap();
+});
+$("v-nova").addEventListener("input",e=>{
+ const d=S.draft,id=e.target.id;
+ if(id==="f-nome")d.nome=e.target.value;
+ if(id==="f-obs")d.obs=e.target.value;
+ if(id==="f-tel"){d.tel=e.target.value;const c=cliPorTel(d.tel);if(c&&!d.nome){d.nome=c.nome;$("f-nome").value=c.nome;}$("cli-info").innerHTML=cliInfo(c);
+  const was=e.target._casa;e.target._casa=!!c;if(was!==undefined&&was!==!!c)rNovaKeep("f-tel");}
+ snap();
+});
+function rNovaKeep(id){const el=$(id),p=el.selectionStart;rNova();const n=$(id);n.focus();try{n.setSelectionRange(p,p)}catch{}}
+function addItem(){
+ const t=S.tipo;let it;
+ if(t==="salgado"||t==="forno"){const sab=[...document.querySelectorAll(".i-sab:checked")].map(x=>x.value);
+  if(!sab.length){toast("Escolha ao menos um sabor.");return;}
+  it={tipo:t,centos:Math.max(1,parseInt($("i-centos").value)||1),sabores:sab};}
+ else if(t==="bolo")it={tipo:"bolo",tamanho:+$("i-tam").value,massa:$("i-massa").value,recheios:[$("i-r1").value,$("i-r2").value],cobertura:$("i-cob").value,decor:$("i-decor").value.trim(),plaquinha:$("i-plaq").checked};
+ else{const f=$("i-forma").value;it={tipo:t,forma:f,tamanho:f==="inteira"?$("i-ttam").value:"",qtd:f==="fatia"?Math.max(1,parseInt($("i-qtd").value)||1):1};}
+ S.draft.itens.push(it);rNova();snap();
+}
+async function salvar(){
+ const d=S.draft,msg=$("msg");
+ if(!d.nome.trim()||soDig(d.tel).length<8){msg.textContent="Preencha nome e telefone.";return;}
+ if(!d.itens.length){msg.textContent="Adicione pelo menos um item.";return;}
+ if(!d.data||!d.hora){msg.textContent="Informe dia e hora da retirada.";return;}
+ let cli=cliPorTel(d.tel);const novo=!cli;
+ const total=d.itens.reduce((s,i)=>s+precoItem(i),0);
+ const sinal=(novo&&total>=CAT.sinalMinimo)||(!novo&&d.sinalOpc)?Math.round(total*50)/100:0;
+ $("salvar").disabled=true;msg.textContent="Salvando…";
+ try{
+  if(novo){cli={id:uid(),nome:d.nome.trim(),tel:d.tel.trim(),criadoEm:new Date().toISOString()};await put("clientes/"+cli.id,cli);if(local)clientes.push(cli);}
+  const num=encomendas.reduce((m,e)=>Math.max(m,e.num||0),100)+1;
+  const enc={id:uid(),num,clienteId:cli.id,clienteNome:cli.nome,tel:cli.tel,novoCliente:novo,itens:d.itens.map(i=>({...i,preco:precoItem(i)})),total,sinal,forma:d.forma,data:d.data,hora:d.hora,obs:d.obs.trim(),status:"nova",visto:false,criadoEm:new Date().toISOString()};
+  await put("encomendas/"+enc.id,enc);if(local)encomendas.unshift(enc);
+  S.draft=novoDraft();snap();rNova();drawNav();toast(`Encomenda nº ${num} salva. A produção foi avisada.`);
+ }catch(err){$("salvar").disabled=false;msg.textContent="Não foi possível salvar. Tente de novo.";}
+}
+
+/* ---------- lista ---------- */
+function rLista(){
+ const q=(S.busca||"").toLowerCase();
+ const l=encomendas.filter(e=>!q||(e.clienteNome+" "+e.tel+" "+e.num).toLowerCase().includes(q)).sort((a,b)=>(a.data+a.hora).localeCompare(b.data+b.hora));
+ $("v-lista").innerHTML=`<div class="card"><h2>Encomendas</h2>
+ <label for="busca">Buscar por cliente, telefone ou número</label><input id="busca" value="${esc(S.busca)}">
+ ${!carregou?`<p class="state">Carregando…</p>`:l.length?`<table class="stack" style="margin-top:12px"><thead><tr><th>Nº</th><th>Retirada</th><th>Cliente</th><th>Itens</th><th>Total</th><th>Sinal</th><th>Situação</th><th></th></tr></thead><tbody>
+ ${l.map(e=>`<tr><td>${esc(e.num)}</td><td>${esc(dataBR(e.data))} ${esc(e.hora)}</td><td>${esc(e.clienteNome)}${e.novoCliente?' <span class="tag">novo</span>':""}<br><span class="state">${esc(e.tel)}</span></td><td>${e.itens.map(i=>esc(descItem(i)[0])).join("<br>")}</td><td>${brl(e.total)}</td><td>${e.sinal?brl(e.sinal):"—"}</td><td><span class="tag ${e.status==="pronta"||e.status==="entregue"?"ok":""}">${ST[e.status]||esc(e.status)}</span></td>
+ <td>${e.status==="pronta"?`<button class="b" data-st="entregue" data-id="${esc(e.id)}">Entregue</button>`:e.status==="nova"||e.status==="prod"?`<button class="b b2" data-st="cancelada" data-id="${esc(e.id)}">Cancelar</button>`:""}</td></tr>`).join("")}</tbody></table>`:`<p class="state">Nenhuma encomenda encontrada.</p>`}</div>`;
+}
+$("v-lista").addEventListener("input",e=>{if(e.target.id==="busca"){S.busca=e.target.value;rListaKeep();}});
+function rListaKeep(){const p=$("busca").selectionStart;rLista();const n=$("busca");n.focus();n.setSelectionRange(p,p);}
+document.addEventListener("click",async e=>{const b=e.target.closest("[data-st]");if(!b)return;
+ const en=encomendas.find(x=>x.id===b.dataset.id);if(!en)return;b.disabled=true;
+ try{await upd("encomendas/"+en.id,{status:b.dataset.st,visto:true});if(local){en.status=b.dataset.st;en.visto=true;}render();drawNav();}catch{b.disabled=false;toast("Não foi possível atualizar.");}
+});
+
+/* ---------- produção ---------- */
+function rProd(){
+ const ab=encomendas.filter(e=>["nova","prod","pronta"].includes(e.status)).sort((a,b)=>(a.data+a.hora).localeCompare(b.data+b.hora));
+ const dias=[...new Set(ab.map(e=>e.data))];
+ $("v-prod").innerHTML=`<h2>Fila da cozinha</h2>
+ ${!carregou?`<p class="state">Carregando…</p>`:!dias.length?`<p class="state">Nada para produzir.</p>`:`<div class="board">${dias.map(d=>{const es=ab.filter(e=>e.data===d);
+  const tot={};es.forEach(e=>e.itens.forEach(i=>{if(i.tipo==="salgado"||i.tipo==="forno"){const n=i.centos*100,k=i.sabores.length;i.sabores.forEach((s,j)=>{tot[s]=(tot[s]||0)+Math.floor(n/k)+(j<n%k?1:0)})}}));
+  return`<div class="day"><h3><span>${esc(dataBR(d))}</span><span class="state">${es.length} encomenda${es.length>1?"s":""}</span></h3>
+  ${Object.keys(tot).length?`<p class="state">Salgados do dia: ${Object.entries(tot).map(([s,n])=>esc(s)+" "+n).join(" · ")}</p>`:""}
+  ${es.map(e=>`<div class="oc ${e.status==="nova"&&!e.visto?"novo":""}"><div style="display:flex;justify-content:space-between;gap:8px"><b>${esc(e.hora)} · nº ${esc(e.num)}</b><span class="tag ${e.status==="pronta"?"ok":""}">${e.status==="nova"&&!e.visto?"Nova!":ST[e.status]}</span></div>
+   <div class="state">${esc(e.clienteNome)}</div>
+   <ul>${e.itens.map(i=>{const[a,b]=descItem(i);return`<li><b>${esc(a)}</b>${b?"<br>"+esc(b):""}</li>`}).join("")}</ul>
+   ${e.obs?`<div class="note">${esc(e.obs)}</div>`:""}
+   <div class="acts">${e.status==="nova"?`<button class="b" data-st="prod" data-id="${esc(e.id)}">Começar</button>`:e.status==="prod"?`<button class="b" data-st="pronta" data-id="${esc(e.id)}">Marcar pronta</button>`:`<span class="state">Aguardando retirada</span>`}</div></div>`).join("")}</div>`}).join("")}</div>`}`;
+}
+
+/* ---------- clientes ---------- */
+function rClientes(){
+ const q=(S.cbusca||"").toLowerCase();
+ const l=clientes.filter(c=>!q||(c.nome+" "+c.tel).toLowerCase().includes(q)).map(c=>{const h=encomendas.filter(e=>e.clienteId===c.id);return{c,h,t:h.reduce((s,e)=>s+(e.status==="cancelada"?0:e.total),0)}}).sort((a,b)=>b.t-a.t);
+ const sel=clientes.find(c=>c.id===S.cliId);
+ const hist=sel?encomendas.filter(e=>e.clienteId===sel.id).sort((a,b)=>b.data.localeCompare(a.data)):[];
+ $("v-clientes").innerHTML=`<div class="grid"><div class="card"><h2>Clientes</h2>
+ <label for="cbusca">Buscar</label><input id="cbusca" value="${esc(S.cbusca||"")}">
+ ${l.length?`<table style="margin-top:12px"><thead><tr><th>Cliente</th><th>Encomendas</th><th>Total</th></tr></thead><tbody>${l.map(({c,h,t})=>`<tr class="cl" data-cli="${esc(c.id)}" tabindex="0"><td><b>${esc(c.nome)}</b><br><span class="state">${esc(c.tel)}</span></td><td>${h.length}</td><td>${brl(t)}</td></tr>`).join("")}</tbody></table>`:`<p class="state">${carregou?"Nenhum cliente.":"Carregando…"}</p>`}</div>
+ <div class="card">${sel?`<h2>${esc(sel.nome)}</h2><p class="state">${esc(sel.tel)} · cliente desde ${esc(new Date(sel.criadoEm).toLocaleDateString("pt-BR"))}</p>
+  <h3 style="margin-top:12px">Histórico</h3>${hist.length?hist.map(e=>`<div class="item"><div><b>${esc(dataBR(e.data))} · nº ${esc(e.num)}</b><p>${e.itens.map(i=>esc(descItem(i)[0])).join(" · ")}</p></div><div><div class="price">${brl(e.total)}</div><span class="tag">${ST[e.status]||""}</span></div></div>`).join(""):`<p class="state">Sem encomendas.</p>`}
+  <button class="b" id="nova-cli" style="margin-top:12px;width:100%">Nova encomenda para ${esc(sel.nome.split(" ")[0])}</button>`:`<p class="state">Escolha um cliente para ver o histórico.</p>`}</div></div>`;
+}
+$("v-clientes").addEventListener("click",e=>{const r=e.target.closest("[data-cli]");if(r){S.cliId=r.dataset.cli;rClientes();return;}
+ if(e.target.id==="nova-cli"){const c=clientes.find(x=>x.id===S.cliId);S.draft=novoDraft();S.draft.nome=c.nome;S.draft.tel=c.tel;go("nova");}});
+$("v-clientes").addEventListener("keydown",e=>{if(e.key==="Enter"){const r=e.target.closest("[data-cli]");if(r){S.cliId=r.dataset.cli;rClientes();}}});
+$("v-clientes").addEventListener("input",e=>{if(e.target.id==="cbusca"){S.cbusca=e.target.value;const p=e.target.selectionStart;rClientes();const n=$("cbusca");n.focus();n.setSelectionRange(p,p);}});
+
+/* ---------- cadastros ---------- */
+function linhas(id,arr,rot){return`<table><thead><tr><th>${rot}</th><th>Preço (R$)</th><th></th></tr></thead><tbody>${arr.map(([n,p],i)=>`<tr><td><input data-k="${id}" data-i="${i}" data-c="0" value="${esc(n)}" aria-label="${rot}"></td><td><input data-k="${id}" data-i="${i}" data-c="1" type="number" step="0.01" value="${p}" aria-label="Preço"></td><td><button class="x" data-del="${id}" data-i="${i}">Excluir</button></td></tr>`).join("")}</tbody></table><button class="b b2" data-addl="${id}" style="margin-top:6px">Adicionar</button>`}
+function rCad(){
+ const c=S.cat||(S.cat=JSON.parse(JSON.stringify(CAT)));
+ $("v-cad").innerHTML=`<h2>Cadastros e preços</h2><p class="demo">Valores fictícios para a demonstração. A dona troca aqui pelos reais.</p>
+ <div class="board">
+ <div class="card"><h3>Salgados</h3><label for="c-sp">Cento de salgado (R$)</label><input id="c-sp" type="number" step="0.01" value="${c.salgado.preco}">
+  <label for="c-ss">Sabores (um por linha)</label><textarea id="c-ss" rows="6">${esc(c.salgado.sabores.join("\n"))}</textarea>
+  <label for="c-fp">Cento de salgadinho de forno (R$)</label><input id="c-fp" type="number" step="0.01" value="${c.forno.preco}">
+  <label for="c-fs">Sabores de forno (um por linha)</label><textarea id="c-fs" rows="5">${esc(c.forno.sabores.join("\n"))}</textarea></div>
+ <div class="card"><h3>Bolo: tamanhos</h3>${linhas("tam",c.bolo.tamanhos,"Pessoas")}
+  <label for="c-mas">Massas (uma por linha)</label><textarea id="c-mas">${esc(c.bolo.massas.join("\n"))}</textarea>
+  <label for="c-plq">Plaquinha impressa (R$)</label><input id="c-plq" type="number" step="0.01" value="${c.bolo.plaquinha}"></div>
+ <div class="card"><h3>Recheios (adicional)</h3>${linhas("rec",c.bolo.recheios,"Recheio")}</div>
+ <div class="card"><h3>Coberturas (adicional)</h3>${linhas("cob",c.bolo.coberturas,"Cobertura")}</div>
+ ${c.tortas.map((t,ti)=>`<div class="card"><h3>${esc(t.nome)}</h3><label for="c-tf${ti}">Fatia (R$)</label><input id="c-tf${ti}" type="number" step="0.01" value="${t.fatia}">${linhas("tt"+ti,t.tamanhos,"Tamanho")}</div>`).join("")}
+ <div class="card"><h3>Regra do sinal</h3><label for="c-min">Cliente novo paga 50% de sinal a partir de (R$)</label><input id="c-min" type="number" step="0.01" value="${c.sinalMinimo}"><p class="state">Cliente da casa: sinal opcional, marcado no balcão.</p></div>
+ </div>
+ <div style="display:flex;gap:10px;margin-top:16px;flex-wrap:wrap"><button class="b" id="c-save">Salvar cadastros</button><button class="b b2" id="c-undo">Desfazer alterações</button><span class="state" id="c-msg"></span></div>`;
+}
+const arrDe=(c,k)=>k==="tam"?c.bolo.tamanhos:k==="rec"?c.bolo.recheios:k==="cob"?c.bolo.coberturas:c.tortas[+k.slice(2)].tamanhos;
+$("v-cad").addEventListener("input",e=>{const c=S.cat,t=e.target,id=t.id;if(!c)return;
+ if(t.dataset.k){const a=arrDe(c,t.dataset.k)[+t.dataset.i];a[+t.dataset.c]=t.dataset.c==="1"||t.dataset.k==="tam"?+t.value:t.value;return;}
+ const lines=v=>v.split("\n").map(s=>s.trim()).filter(Boolean);
+ if(id==="c-sp")c.salgado.preco=+t.value;if(id==="c-ss")c.salgado.sabores=lines(t.value);
+ if(id==="c-fp")c.forno.preco=+t.value;if(id==="c-fs")c.forno.sabores=lines(t.value);
+ if(id==="c-mas")c.bolo.massas=lines(t.value);if(id==="c-plq")c.bolo.plaquinha=+t.value;
+ if(id==="c-min")c.sinalMinimo=+t.value;
+ const m=id.match(/^c-tf(\d)$/);if(m)c.tortas[+m[1]].fatia=+t.value;
+});
+$("v-cad").addEventListener("click",async e=>{const c=S.cat,t=e.target;
+ if(t.dataset.del){arrDe(c,t.dataset.del).splice(+t.dataset.i,1);rCad();return;}
+ if(t.dataset.addl){arrDe(c,t.dataset.addl).push([t.dataset.addl==="tam"?60:"Novo",0]);rCad();return;}
+ if(t.id==="c-undo"){S.cat=null;rCad();return;}
+ if(t.id==="c-save"){t.disabled=true;$("c-msg").textContent="Salvando…";
+  try{await put("config/catalogo",S.cat);if(local)CAT=JSON.parse(JSON.stringify(S.cat));$("c-msg").textContent="Cadastros salvos.";}catch{$("c-msg").textContent="Não foi possível salvar.";}t.disabled=false;}
+});
+
+/* ---------- dados ---------- */
+const LS="demo-encomendas-v1";
+function saveLS(){try{localStorage.setItem(LS,JSON.stringify({CAT,clientes,encomendas}))}catch{}}
+async function put(path,data){setTimeout(saveLS,0);}
+async function upd(path,data){setTimeout(saveLS,0);}
+function rows(s){return s.docs.map(d=>({...d.data(),id:d.id}));}
+function demoLocal(){
+ const d=n=>{const x=new Date();x.setDate(x.getDate()+n);return x.getFullYear()+"-"+String(x.getMonth()+1).padStart(2,"0")+"-"+String(x.getDate()).padStart(2,"0")};
+ const C=(id,nome,tel,cr)=>({id,nome,tel,criadoEm:cr});
+ clientes=[C("c1","Marina Souza","(85) 9 8811-2034","2026-08-02T10:00:00"),C("c2","Paulo Henrique","(85) 9 9702-4410","2026-10-15T10:00:00"),C("c3","Dona Lúcia Ramos","(85) 9 8650-1177","2026-05-20T10:00:00"),C("c4","Rafael Lima","(85) 9 9133-5820",new Date().toISOString())];
+ const E=(id,num,c,novo,itens,sinal,forma,dia,hora,obs,status,visto)=>({id,num,clienteId:c.id,clienteNome:c.nome,tel:c.tel,novoCliente:novo,itens,total:itens.reduce((s,i)=>s+i.preco,0),sinal,forma,data:d(dia),hora,obs,status,visto,criadoEm:new Date(Date.now()+dia*864e5).toISOString()});
+ const[c1,c2,c3,c4]=clientes;
+ encomendas=[
+  E("e1",101,c3,false,[{tipo:"bolo",tamanho:30,massa:"Comum (branca)",recheios:["Abacaxi","Doce de leite"],cobertura:"Glacê",decor:"Flores brancas",plaquinha:false,preco:170}],0,"PIX",-26,"16:00","","entregue",true),
+  E("e2",102,c1,false,[{tipo:"salgado",centos:3,sabores:["Coxinha","Risole","Kibe"],preco:225}],0,"Dinheiro",-6,"11:00","","entregue",true),
+  E("e3",103,c1,false,[{tipo:"bolo",tamanho:25,massa:"Chocolate",recheios:["Morango","Doce de leite"],cobertura:"Glacê",decor:"Tema jardim, nome Alice",plaquinha:true,preco:165},{tipo:"forno",centos:1,sabores:["Esfiha de carne","Empadinha"],preco:95}],0,"PIX",1,"15:00","Retira o marido","prod",true),
+  E("e4",104,c2,false,[{tipo:"salgado",centos:2,sabores:["Coxinha","Bolinha de queijo"],preco:150}],0,"Débito",1,"10:30","","pronta",true),
+  E("e5",105,c4,true,[{tipo:"bolo",tamanho:40,massa:"Chocolate",recheios:["Prestígio","Crocante"],cobertura:"Pasta americana",decor:"Festa, dourado",plaquinha:true,preco:285},{tipo:"tfrango",forma:"inteira",tamanho:"G · 20 fatias",qtd:1,preco:140}],212.5,"PIX",5,"12:00","Sinal pago via PIX","nova",false),
+  E("e6",106,c3,false,[{tipo:"tconf",forma:"fatia",tamanho:"",qtd:12,preco:144}],0,"Cartão de crédito",4,"17:00","","nova",false)];
+}
+function boot(){
+ let d=null;try{d=JSON.parse(localStorage.getItem(LS)||"null")}catch{}
+ if(d&&d.encomendas){CAT=d.CAT||CAT0;clientes=d.clientes||[];encomendas=d.encomendas;}else{demoLocal();saveLS();}
+ local=true;carregou=true;drawNav();render();
+ $("reset").addEventListener("click",()=>{try{localStorage.removeItem(LS)}catch{};CAT=JSON.parse(JSON.stringify(CAT0));S.cat=null;S.draft=novoDraft();demoLocal();saveLS();drawNav();render();toast("Exemplos restaurados.");});
+}
+/* ---------- estado entre versões ---------- */
+const snap=()=>{};
+boot();
+}
+</script>
+</body>
+</html>
